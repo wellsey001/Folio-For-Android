@@ -88,7 +88,10 @@ private fun FolioRoot(vm: ReaderViewModel) {
             exitTransition = { fadeOut(tween(150)) },
         ) {
             composable("library") {
-                LibraryScreen(vm, onOpen = { vm.open(it) }, onMerge = { nav.navigate("merge") })
+                LibraryScreen(vm, onOpen = { vm.open(it) }, onMerge = { nav.navigate("merge") }, onSettings = { nav.navigate("settings") })
+            }
+            composable("settings") {
+                com.wellsey.folio.ui.screens.SettingsScreen(onBack = { nav.popBackStack() })
             }
             composable("merge") {
                 MergeScreen(vm, onBack = { nav.popBackStack() })

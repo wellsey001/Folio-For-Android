@@ -1,5 +1,7 @@
 package com.wellsey.folio.ui.screens
 
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.filled.Settings
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -53,14 +55,21 @@ import java.util.Date
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
-fun LibraryScreen(vm: ReaderViewModel, onOpen: (Uri) -> Unit, onMerge: () -> Unit) {
+fun LibraryScreen(vm: ReaderViewModel, onOpen: (Uri) -> Unit, onMerge: () -> Unit, onSettings: () -> Unit) {
     val recents by vm.recents.items.collectAsStateWithLifecycle()
     var removing by remember { mutableStateOf<RecentFile?>(null) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) onOpen(uri)
     }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Folio") }) }) { padding ->
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Folio") },
+                actions = { IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, "Settings") } },
+            )
+        },
+    ) { padding ->
         LazyColumn(
             contentPadding = PaddingValues(
                 top = padding.calculateTopPadding(),
