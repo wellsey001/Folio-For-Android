@@ -43,6 +43,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        Opening.play(this, savedInstanceState, R.raw.opening, 0xFFB2452E.toInt())
         if (savedInstanceState == null) handle(intent)
         setContent {
             FolioTheme {
