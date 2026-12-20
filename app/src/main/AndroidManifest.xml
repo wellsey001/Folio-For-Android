@@ -3,6 +3,10 @@
 
     <!-- No permissions: files are opened through Android's file picker or "Open with". -->
 
+    <queries>
+        <package android:name="com.wellsey.knockoff" />
+    </queries>
+
     <application
         android:name=".FolioApp"
         android:allowBackup="true"
@@ -43,5 +47,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <!-- The link with Knock-Off: backups, the shared look, search and crash reports. It checks the caller is Knock-Off. -->
+        <provider
+            android:name="com.wellsey.folio.Suite"
+            android:authorities="com.wellsey.folio.suite"
+            android:exported="true"
+            android:initOrder="1000" />
     </application>
 </manifest>
