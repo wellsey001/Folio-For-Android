@@ -46,10 +46,16 @@ class MainActivity : ComponentActivity() {
         Opening.play(this, savedInstanceState, R.raw.opening, 0xFFB2452E.toInt())
         if (savedInstanceState == null) handle(intent)
         setContent {
+        androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
             FolioTheme {
+com.wellsey.folio.SeasonalTheme {
                 Surface(color = MaterialTheme.colorScheme.background) { FolioRoot(vm) }
             }
+}
+        
+            com.wellsey.folio.SeasonalLayer()
         }
+    }
     }
 
     override fun onNewIntent(intent: Intent) {
