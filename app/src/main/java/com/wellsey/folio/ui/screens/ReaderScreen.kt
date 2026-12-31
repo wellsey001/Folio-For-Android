@@ -257,6 +257,21 @@ fun ReaderScreen(vm: ReaderViewModel, doc: DocState, onClose: () -> Unit) {
                                     context.startActivity(Intent.createChooser(send, null))
                                 }
                             })
+                            // Sends the PDF to Sundial, which reads it and adds the event (a ticket, booking or itinerary)
+                            DropdownMenuItem(text = { Text("Import to Sundial") }, onClick = {
+                                menu = false
+                                scope.launch {
+                                    val f = vm.shareFile() ?: return@launch
+                                    val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", f)
+                                    val send = Intent(Intent.ACTION_SEND).setType("application/pdf")
+                                        .setClassName("com.wellsey.sundial", "com.wellsey.sundial.ImportFileActivity")
+                                        .putExtra(Intent.EXTRA_STREAM, uri)
+                                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                    try { context.startActivity(send) } catch (_: android.content.ActivityNotFoundException) {
+                                        android.widget.Toast.makeText(context, "Get the newest Sundial from Knock-Off first", android.widget.Toast.LENGTH_LONG).show()
+                                    }
+                                }
+                            })
                         }
                     },
                 )
